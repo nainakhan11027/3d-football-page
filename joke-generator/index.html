@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="title-section">
+                <h1><i class="fas fa-laugh-beam"></i> Joke Generator</h1>
+                <p>Get a random laugh instantly!</p>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="stat-label">Jokes Told</span>
+                    <span class="stat-value" id="jokeCount">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Favorites</span>
+                    <span class="stat-value" id="favCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Joke Display Card -->
+            <div class="joke-card">
+                <div class="joke-header">
+                    <span class="joke-type" id="jokeType">Loading...</span>
+                    <span class="difficulty" id="difficulty"></span>
+                </div>
+                
+                <div class="joke-content">
+                    <p id="jokeText" class="joke-text">Click "Get Joke" to start laughing!</p>
+                    <p id="jokeSetup" class="joke-setup" style="display:none;"></p>
+                    <p id="jokePunchline" class="joke-punchline" style="display:none;"></p>
+                </div>
+
+                <div class="joke-actions">
+                    <button id="copyBtn" class="btn btn-secondary" title="Copy to clipboard">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <button id="shareBtn" class="btn btn-secondary" title="Share joke">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <button id="favoriteBtn" class="btn btn-secondary" title="Add to favorites">
+                        <i class="far fa-heart"></i> Favorite
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <div class="category-select">
+                    <label for="category">Select Category:</label>
+                    <select id="category">
+                        <option value="any">Any</option>
+                        <option value="general">General</option>
+                        <option value="programming">Programming</option>
+                        <option value="knock-knock">Knock-Knock</option>
+                        <option value="spooky">Spooky</option>
+                    </select>
+                </div>
+
+                <button id="getJokeBtn" class="btn btn-primary">
+                    <i class="fas fa-dice"></i> Get Joke
+                </button>
+
+                <button id="toggleFavBtn" class="btn btn-secondary">
+                    <i class="fas fa-heart"></i> View Favorites
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="spinner" style="display:none;">
+                <div class="spinner-circle"></div>
+                <p>Getting your joke...</p>
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <div id="favoritesSection" class="favorites-section" style="display:none;">
+            <div class="favorites-header">
+                <h2><i class="fas fa-heart"></i> Your Favorite Jokes</h2>
+                <button id="closeFavBtn" class="btn btn-small">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="favoritesList" class="favorites-list"></div>
+            <button id="clearFavBtn" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Clear All Favorites
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
