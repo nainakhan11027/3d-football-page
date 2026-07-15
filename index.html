@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Football - Professional Experience</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="ui-container">
+        <div class="header">
+            <h1>3D FOOTBALL</h1>
+            <p>Interactive Professional Experience</p>
+        </div>
+        
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">Rotation Speed</span>
+                <span class="stat-value" id="rotationSpeed">0.0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Angular Velocity</span>
+                <span class="stat-value" id="angularVelocity">0.0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Spin Rate</span>
+                <span class="stat-value" id="spinRate">0 RPM</span>
+            </div>
+        </div>
+
+        <div class="controls-panel">
+            <div class="control-section">
+                <h3>Interactions</h3>
+                <button id="spinBtn" class="btn btn-primary">Spin Football</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset View</button>
+            </div>
+            
+            <div class="control-section">
+                <h3>Lighting</h3>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="ambientToggle" checked>
+                    <span class="slider"></span>
+                    Ambient Light
+                </label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="shadowToggle" checked>
+                    <span class="slider"></span>
+                    Shadows
+                </label>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>Controls</h3>
+            <ul>
+                <li><span class="key">Mouse Drag</span> - Rotate Football</li>
+                <li><span class="key">Scroll</span> - Zoom In/Out</li>
+                <li><span class="key">Space</span> - Auto Spin</li>
+                <li><span class="key">R</span> - Reset Position</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
